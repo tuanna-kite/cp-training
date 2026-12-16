@@ -1,0 +1,55 @@
+---
+title: "Master Curriculum"
+subtitle: "Computer Science & Competitive Programming"
+---
+
+# Program Overview
+
+| Attribute | Description |
+|:----------|:------------|
+| Program | AlgoForce |
+| Programming Language | C / C++17 |
+| Learning Approach | Competency-based |
+| Session Duration | 120 minutes |
+| Delivery Format | Theory, Practice and Exam |
+
+# Learning Objectives
+
+The program aims to develop:
+
+- Programming foundations.
+- Computational thinking.
+- Algorithmic problem solving.
+- Independent reasoning.
+- Algorithm design and implementation.
+- Correctness and complexity analysis.
+
+# Curriculum Structure
+
+| Module | Name | Sessions | Status |
+|:-------|:-----|---------:|:-------|
+| M01 | Programming Foundations | 20 | Planned |
+| M02 | Data Structures | TBD | Planned |
+| M03 | Dynamic Programming | TBD | Planned |
+| M04 | Greedy Algorithms | TBD | Planned |
+| M05 | Binary Search | TBD | Planned |
+
+# Teaching Methodology
+
+Each module consists of three types of sessions.
+
+| Type | Purpose |
+|:-----|:--------|
+| [Theory]{.session-theory} | Introduce concepts and problem-solving models |
+| [Practice]{.session-practice} | Develop independent problem-solving skills |
+| [Exam]{.session-exam} | Assess competency and learning outcomes |
+
+# Assessment Philosophy
+
+Students are assessed based on:
+
+- Problem understanding.
+- Algorithmic reasoning.
+- Solution correctness.
+- Implementation quality.
+- Independent problem-solving ability.

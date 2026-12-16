@@ -1,0 +1,124 @@
+# ============================================================
+# Project Configuration
+# ============================================================
+
+project:
+  type: website
+  output-dir: _site
+
+  render:
+    - "*.qmd"
+    - "**/*.qmd"
+    - "!_templates/"
+    - "!_extensions/"
+    - "!**/implementations/"
+    - "!**/build/"
+
+# ============================================================
+# Website Configuration
+# ============================================================
+
+website:
+  title: "AlgoForce"
+
+  description: >
+    Computer Science, Algorithms and
+    Competitive Programming Education
+
+  search: true
+
+  navbar:
+    background: "#793B32"
+    foreground: "#FAF6EA"
+
+    left:
+      - href: index.qmd
+        text: Home
+
+      - href: curriculum.qmd
+        text: Curriculum
+
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents: auto
+
+  page-navigation: true
+  back-to-top-navigation: true
+
+  page-footer:
+    center: "AlgoForce — Algorithms & Computer Science Education"
+    background: "#F1E9D9"
+    foreground: "#6E6256"
+
+# ============================================================
+# Document Metadata
+# ============================================================
+
+author: "AlgoForce Education"
+lang: vi
+
+# ============================================================
+# HTML Output
+# ============================================================
+
+format:
+  html:
+
+    # Academic theme
+    theme:
+      - cosmo
+      - assets/css/academic.scss
+
+    # Table of contents
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    toc-title: "Contents"
+
+    # Section numbering
+    number-sections: true
+    number-depth: 3
+
+    # Layout
+    page-layout: article
+    smooth-scroll: true
+
+    grid:
+      sidebar-width: 250px
+      body-width: 900px
+      margin-width: 220px
+      gutter-width: 1.5rem
+
+    # Source code
+    code-copy: true
+    code-line-numbers: true
+    code-overflow: scroll
+    code-fold: false
+
+    syntax-highlighting: github
+
+    # Mathematics
+    html-math-method: mathjax
+
+    # Figures and tables
+    fig-align: center
+    fig-cap-location: bottom
+    tbl-cap-location: top
+
+    # Links
+    link-external-newwindow: true
+
+# ============================================================
+# Code Execution
+# ============================================================
+
+execute:
+  enabled: false
+
+# ============================================================
+# Editor
+# ============================================================
+
+editor:
+  mode: source

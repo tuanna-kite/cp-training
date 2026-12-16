@@ -1,0 +1,39 @@
+---
+title: "AlgoForce"
+subtitle: "Algorithms & Computer Science Education"
+toc: false
+number-sections: false
+---
+
+# Overview
+
+AlgoForce is a structured computer science and
+competitive programming education program designed
+to develop independent problem-solving skills,
+algorithmic thinking and engineering competence.
+
+# Curriculum
+
+Explore the complete learning roadmap:
+
+- [Master Curriculum](curriculum.qmd)
+
+# Educational Philosophy
+
+The program emphasizes:
+
+- Computational thinking.
+- Independent problem solving.
+- Algorithm design.
+- Mathematical reasoning.
+- Correctness and complexity analysis.
+- Reliable implementation.
+- Continuous practice and assessment.
+
+::: {.callout-important}
+## Core Principle
+
+The goal is not simply to solve problems,
+but to develop the ability to independently
+discover, design, prove and implement solutions.
+:::

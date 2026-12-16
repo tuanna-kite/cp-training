@@ -1,0 +1,838 @@
+/*-- scss:defaults --*/
+
+// ============================================================
+// AlgoForce Academic Theme
+// Terracotta & Warm Paper
+// Version: 1.0.0
+// ============================================================
+
+
+// ============================================================
+// 01. Design Tokens — Color Palette
+// ============================================================
+
+// Brand colors
+$af-primary: #793B32;
+$af-primary-dark: #592A24;
+$af-primary-light: #A65D49;
+$af-primary-soft: #EFE2D2;
+
+// Background colors
+$af-background: #FAF6EA;
+$af-surface: #F1E9D9;
+$af-surface-hover: #EFE5D4;
+$af-code-background: #F3EDDF;
+
+// Typography colors
+$af-text: #302923;
+$af-text-secondary: #6E6256;
+
+// Borders
+$af-border: #E5D8C3;
+$af-border-strong: #CDBCA4;
+
+// Semantic colors
+$af-theory: #793B32;
+$af-practice: #355E4A;
+$af-exam: #856022;
+
+$af-info: #405D78;
+$af-success: #355E4A;
+$af-warning: #856022;
+$af-danger: #983E36;
+
+
+// ============================================================
+// 02. Bootstrap Theme Colors
+// ============================================================
+
+$primary: $af-primary;
+$secondary: $af-text-secondary;
+
+$success: $af-success;
+$info: $af-info;
+$warning: $af-warning;
+$danger: $af-danger;
+
+$light: $af-surface;
+$dark: $af-text;
+
+$body-bg: $af-background;
+$body-color: $af-text;
+
+$border-color: $af-border;
+$border-radius: 0.25rem;
+
+$link-color: $af-primary;
+$link-hover-color: $af-primary-dark;
+
+$input-bg: $af-background;
+$input-border-color: $af-border-strong;
+
+$popover-bg: $af-background;
+
+
+// ============================================================
+// 03. Typography
+// ============================================================
+
+$font-family-sans-serif:
+    "Inter",
+    "Noto Sans",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+
+$font-family-monospace:
+    "JetBrains Mono",
+    "Cascadia Code",
+    "Fira Code",
+    monospace;
+
+$font-size-root: 16px;
+$font-size-base: 1rem;
+
+$line-height-base: 1.75;
+
+$headings-font-family:
+    "Noto Serif",
+    "Source Serif 4",
+    Georgia,
+    serif;
+
+$headings-font-weight: 600;
+$headings-line-height: 1.35;
+$headings-color: $af-primary-dark;
+
+$h1-font-size: 2rem;
+$h2-font-size: 1.65rem;
+$h3-font-size: 1.35rem;
+$h4-font-size: 1.15rem;
+$h5-font-size: 1rem;
+
+
+// ============================================================
+// 04. Navbar
+// ============================================================
+
+$navbar-bg: $af-primary;
+$navbar-fg: $af-background;
+$navbar-hl: #FFFFFF;
+
+
+// ============================================================
+// 05. Sidebar
+// ============================================================
+
+$sidebar-bg: $af-surface;
+$sidebar-fg: $af-text;
+$sidebar-hl: $af-primary;
+
+
+// ============================================================
+// 06. Table of Contents
+// ============================================================
+
+$toc-color: $af-primary;
+$toc-font-size: 0.85rem;
+
+$toc-active-border: $af-primary;
+$toc-inactive-border: $af-border;
+
+
+// ============================================================
+// 07. Footer
+// ============================================================
+
+$footer-bg: $af-surface;
+$footer-fg: $af-text-secondary;
+
+
+// ============================================================
+// 08. Source Code
+// ============================================================
+
+$code-bg: $af-code-background;
+$code-color: $af-primary-dark;
+
+$code-block-bg: $af-code-background;
+$code-block-bg-padding: 1rem;
+
+$code-block-border-left: $af-primary-light;
+$code-block-border-left-size: 3px;
+
+$btn-code-copy-color: $af-text-secondary;
+$btn-code-copy-color-active: $af-primary;
+
+
+// ============================================================
+// 09. Tables
+// ============================================================
+
+$table-color: $af-text;
+$table-bg: transparent;
+$table-border-color: $af-border;
+
+$table-striped-bg: $af-surface;
+$table-hover-bg: $af-surface-hover;
+
+$table-cell-padding-y: 0.75rem;
+$table-cell-padding-x: 0.85rem;
+
+
+// ============================================================
+// 10. Callouts
+// ============================================================
+
+$callout-border-width: 4px;
+
+$callout-color-note: $af-info;
+$callout-color-tip: $af-success;
+$callout-color-important: $af-primary;
+$callout-color-warning: $af-warning;
+$callout-color-caution: $af-danger;
+
+
+
+/*-- scss:rules --*/
+
+
+// ============================================================
+// 11. CSS Custom Properties
+// ============================================================
+
+:root {
+    color-scheme: light;
+
+    --af-primary: #{$af-primary};
+    --af-primary-dark: #{$af-primary-dark};
+    --af-primary-light: #{$af-primary-light};
+    --af-primary-soft: #{$af-primary-soft};
+
+    --af-background: #{$af-background};
+    --af-surface: #{$af-surface};
+
+    --af-text: #{$af-text};
+    --af-text-secondary: #{$af-text-secondary};
+
+    --af-border: #{$af-border};
+
+    --af-theory: #{$af-theory};
+    --af-practice: #{$af-practice};
+    --af-exam: #{$af-exam};
+}
+
+
+// ============================================================
+// 12. Global Document Styles
+// ============================================================
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: $af-background;
+    color: $af-text;
+
+    font-size: 1rem;
+    line-height: 1.75;
+
+    font-kerning: normal;
+    font-optical-sizing: auto;
+}
+
+::selection {
+    color: $af-primary-dark;
+    background-color: $af-primary-soft;
+}
+
+main.content {
+    min-width: 0;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+strong {
+    font-weight: 650;
+}
+
+small {
+    color: $af-text-secondary;
+}
+
+
+// ============================================================
+// 13. Headings
+// ============================================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: $af-primary-dark;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+main h2 {
+    color: $af-primary;
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $af-border;
+}
+
+main h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.85rem;
+}
+
+main h4 {
+    margin-top: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+
+// ============================================================
+// 14. Document Title
+// ============================================================
+
+.quarto-title-block {
+    margin-bottom: 2rem;
+}
+
+.quarto-title .title {
+    color: $af-primary-dark;
+
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+.quarto-title .subtitle {
+    color: $af-text-secondary;
+
+    font-family: $font-family-sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.quarto-title-meta {
+    color: $af-text-secondary;
+    font-size: 0.85rem;
+}
+
+.quarto-title-meta-heading {
+    color: $af-primary;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+
+// ============================================================
+// 15. Links
+// ============================================================
+
+a {
+    text-underline-offset: 3px;
+    transition: color 120ms ease;
+}
+
+a:hover {
+    color: $af-primary-dark;
+}
+
+main.content a:not(.anchorjs-link):not(.btn) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+main.content a.nav-link {
+    text-decoration: none;
+}
+
+
+// ============================================================
+// 16. Navbar
+// ============================================================
+
+.navbar {
+    background-color: $af-primary;
+    border-bottom: 3px solid $af-primary-dark;
+}
+
+.navbar-title {
+    font-family: $headings-font-family;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+.navbar .nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+
+// ============================================================
+// 17. Sidebar Navigation
+// ============================================================
+
+.sidebar {
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.sidebar-item-text {
+    line-height: 1.55;
+}
+
+.sidebar-item-text.active,
+.sidebar-link.active {
+    color: $af-primary;
+    font-weight: 650;
+}
+
+.sidebar-item-section > .sidebar-item-container {
+    font-weight: 600;
+}
+
+.sidebar nav[role="doc-toc"] {
+    border-color: $af-border;
+}
+
+
+// ============================================================
+// 18. Table of Contents
+// ============================================================
+
+#TOC {
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#toc-title {
+    color: $af-primary;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+#TOC .nav-link {
+    color: $af-text-secondary;
+}
+
+#TOC .nav-link:hover,
+#TOC .nav-link.active {
+    color: $af-primary;
+}
+
+#TOC .nav-link.active {
+    font-weight: 600;
+}
+
+
+// ============================================================
+// 19. Curriculum Tables
+// ============================================================
+
+main table {
+    width: 100%;
+    margin: 1.5rem 0;
+
+    font-size: 0.925rem;
+    line-height: 1.6;
+
+    border-collapse: collapse;
+}
+
+main table thead {
+    background-color: $af-surface;
+}
+
+main table thead th {
+    color: $af-primary-dark;
+    background-color: $af-surface;
+
+    font-weight: 650;
+
+    padding: 12px 14px;
+
+    border-top: 2px solid $af-primary;
+    border-bottom: 1px solid $af-border-strong;
+}
+
+main table tbody td {
+    padding: 11px 14px;
+
+    color: $af-text;
+    vertical-align: top;
+
+    border-bottom: 1px solid $af-border;
+}
+
+main table tbody tr:hover > * {
+    background-color: $af-surface-hover;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+caption,
+.table-caption {
+    color: $af-text-secondary;
+    font-size: 0.85rem;
+}
+
+
+// ============================================================
+// 20. Curriculum Session Types
+// ============================================================
+
+.session-theory {
+    color: $af-theory;
+    font-weight: 650;
+}
+
+.session-practice {
+    color: $af-practice;
+    font-weight: 650;
+}
+
+.session-exam {
+    color: $af-exam;
+    font-weight: 650;
+}
+
+
+// ============================================================
+// 21. Source Code
+// ============================================================
+
+code,
+pre,
+kbd,
+samp {
+    font-family: $font-family-monospace;
+}
+
+code {
+    font-size: 0.875em;
+}
+
+p code,
+li code,
+td code {
+    color: $af-primary-dark;
+    background-color: $af-code-background;
+
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+}
+
+pre {
+    font-size: 0.875rem;
+    line-height: 1.65;
+
+    tab-size: 4;
+    overflow-x: auto;
+}
+
+pre code {
+    font-size: 1em;
+    padding: 0;
+}
+
+div.sourceCode {
+    border-radius: 4px;
+}
+
+.code-with-filename .code-with-filename-file {
+    background-color: $af-surface;
+    color: $af-primary-dark;
+
+    border-color: $af-border;
+}
+
+
+// ============================================================
+// 22. Mathematical Expressions
+// ============================================================
+
+.math.display {
+    display: block;
+
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+
+// ============================================================
+// 23. Callout Blocks
+// ============================================================
+
+.callout {
+    margin: 1.5rem 0;
+    border-radius: 4px;
+}
+
+.callout-title-container {
+    font-weight: 650;
+}
+
+.callout-body {
+    line-height: 1.7;
+}
+
+
+// ============================================================
+// 24. Panel Tabsets
+// ============================================================
+
+.panel-tabset .nav-tabs {
+    border-bottom-color: $af-border-strong;
+}
+
+.panel-tabset .nav-link {
+    color: $af-text-secondary;
+    font-weight: 500;
+}
+
+.panel-tabset .nav-link.active {
+    color: $af-primary;
+    background-color: $af-background;
+
+    border-color:
+        $af-border-strong
+        $af-border-strong
+        $af-background;
+
+    font-weight: 650;
+}
+
+
+// ============================================================
+// 25. Blockquotes
+// ============================================================
+
+blockquote {
+    color: $af-text-secondary;
+
+    border-left: 3px solid $af-primary-light;
+
+    padding: 0.65rem 1.25rem;
+    margin: 1.5rem 0;
+
+    background-color: $af-surface;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+
+// ============================================================
+// 26. Figures and Diagrams
+// ============================================================
+
+figure {
+    margin: 1.75rem 0;
+}
+
+figure img,
+figure svg {
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption,
+.figure-caption {
+    color: $af-text-secondary;
+
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+// ============================================================
+// 27. Lists and Checklists
+// ============================================================
+
+main ul,
+main ol {
+    padding-left: 1.5rem;
+}
+
+main li {
+    margin-bottom: 0.35rem;
+}
+
+main li::marker {
+    color: $af-primary;
+}
+
+input[type="checkbox"] {
+    accent-color: $af-primary;
+}
+
+
+// ============================================================
+// 28. Horizontal Rules
+// ============================================================
+
+hr {
+    color: $af-border;
+
+    border: 0;
+    border-top: 1px solid $af-border;
+
+    margin: 2rem 0;
+
+    opacity: 1;
+}
+
+
+// ============================================================
+// 29. Page Navigation and Footer
+// ============================================================
+
+.page-navigation {
+    margin-top: 2.5rem;
+    border-top: 1px solid $af-border;
+    padding-top: 1.25rem;
+}
+
+.page-navigation a {
+    color: $af-primary;
+}
+
+.nav-footer {
+    background-color: $af-surface;
+    color: $af-text-secondary;
+
+    border-top: 1px solid $af-border;
+    font-size: 0.85rem;
+}
+
+
+// ============================================================
+// 30. Responsive Design
+// ============================================================
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    main table {
+        font-size: 0.85rem;
+    }
+
+    main table thead th,
+    main table tbody td {
+        padding: 8px 10px;
+    }
+
+    pre {
+        font-size: 0.8rem;
+    }
+
+    .quarto-title .subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+
+// ============================================================
+// 31. Accessibility — Reduced Motion
+// ============================================================
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    a {
+        transition: none;
+    }
+}
+
+
+// ============================================================
+// 32. Print Styles
+// ============================================================
+
+@media print {
+
+    body {
+        color: #000000;
+        background-color: #FFFFFF;
+
+        font-size: 11pt;
+        line-height: 1.6;
+    }
+
+    .navbar,
+    .sidebar,
+    #quarto-margin-sidebar,
+    .page-navigation,
+    .code-copy-button,
+    .nav-footer {
+        display: none !important;
+    }
+
+    main.content {
+        width: 100%;
+        max-width: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        color: #000000;
+        break-after: avoid;
+    }
+
+    figure,
+    pre,
+    tr,
+    .callout {
+        break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    a {
+        color: #000000;
+    }
+}
