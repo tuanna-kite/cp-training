@@ -2,8 +2,8 @@
 
 // ============================================================
 // AlgoForce Academic Theme
-// Terracotta & Warm Paper
-// Version: 1.0.0
+// AlgoForce Warm Paper — algoforce-light
+// Brand Standard V1.0 | Documentation theme revision 2.0.1
 // ============================================================
 
 
@@ -11,35 +11,69 @@
 // 01. Design Tokens — Color Palette
 // ============================================================
 
-// Brand colors
-$af-primary: #793B32;
-$af-primary-dark: #592A24;
-$af-primary-light: #A65D49;
-$af-primary-soft: #EFE2D2;
+// Primitive colors — single source for the documentation theme.
+$af-oxblood: #7B292E;
+$af-burgundy: #542024;
+$af-terracotta: #98463F;
+$af-blush: #F3E5E0;
+$af-ivory: #FAF7EF;
+$af-ivory-secondary: #F5F0E5;
+$af-ivory-elevated: #FFFDF7;
+$af-parchment: #F0E9DB;
+$af-charcoal: #2D2925;
+$af-brown: #5F564C;
+$af-muted: #786C60;
+$af-line-subtle: #DED5C5;
+$af-line-strong: #C7BBA9;
+$af-line-interactive: #8C7D6A;
+$af-green: #2E7D59;
+$af-green-dark: #236344;
+$af-amber: #B2751F;
+$af-amber-dark: #855514;
+$af-red: #A63A3A;
+$af-blue: #3B6FA6;
+$af-syntax-comment: #706458;
+$af-syntax-string: #356348;
+$af-syntax-number: #805414;
+$af-syntax-function: #315E80;
+$af-syntax-type: #614785;
+$af-selection: #E8D4D0;
 
-// Background colors
-$af-background: #FAF6EA;
-$af-surface: #F1E9D9;
-$af-surface-hover: #EFE5D4;
-$af-code-background: #F3EDDF;
+// Semantic aliases — retain existing theme variable names.
+$af-primary: $af-oxblood;
+$af-primary-dark: $af-burgundy;
+$af-primary-light: $af-terracotta;
+$af-primary-soft: $af-blush;
+$af-background: $af-ivory;
+$af-surface: $af-ivory-secondary;
+$af-surface-elevated: $af-ivory-elevated;
+$af-surface-hover: $af-ivory-secondary;
+$af-code-background: $af-parchment;
+$af-text: $af-charcoal;
+$af-text-secondary: $af-brown;
+$af-text-muted: $af-muted;
+$af-border: $af-line-subtle;
+$af-border-strong: $af-line-strong;
+$af-border-interactive: $af-line-interactive;
+$af-info: $af-blue;
+$af-success: $af-green;
+$af-warning: $af-amber;
+$af-danger: $af-red;
+$af-theory: $af-primary;
+$af-practice: $af-green-dark;
+$af-exam: $af-amber-dark;
 
-// Typography colors
-$af-text: #302923;
-$af-text-secondary: #6E6256;
-
-// Borders
-$af-border: #E5D8C3;
-$af-border-strong: #CDBCA4;
-
-// Semantic colors
-$af-theory: #793B32;
-$af-practice: #355E4A;
-$af-exam: #856022;
-
-$af-info: #405D78;
-$af-success: #355E4A;
-$af-warning: #856022;
-$af-danger: #983E36;
+// Component aliases and shared dimensions.
+$af-action-primary: $af-primary;
+$af-action-hover: $af-primary-light;
+$af-action-active: $af-primary-dark;
+$af-input-bg: $af-surface-elevated;
+$af-reading-width: 76ch;
+$af-reading-size: 1.125rem;
+$af-reading-leading: 1.75;
+$af-radius-sm: 4px;
+$af-radius-md: 6px;
+$af-radius-lg: 8px;
 
 
 // ============================================================
@@ -61,15 +95,25 @@ $body-bg: $af-background;
 $body-color: $af-text;
 
 $border-color: $af-border;
-$border-radius: 0.25rem;
+$border-radius: $af-radius-sm;
+$border-radius-lg: $af-radius-lg;
+$border-radius-sm: 2px;
 
 $link-color: $af-primary;
 $link-hover-color: $af-primary-dark;
 
-$input-bg: $af-background;
-$input-border-color: $af-border-strong;
+$input-bg: $af-input-bg;
+$input-border-color: $af-border-interactive;
+$input-focus-border-color: $af-primary;
+$input-btn-focus-color: rgba($af-primary, 0.25);
+$component-active-bg: $af-primary;
+$component-active-color: $af-background;
 
-$popover-bg: $af-background;
+$popover-bg: $af-surface-elevated;
+$dropdown-bg: $af-surface-elevated;
+$card-bg: $af-surface-elevated;
+$card-border-radius: $af-radius-md;
+$card-border-color: $af-border;
 
 
 // ============================================================
@@ -77,7 +121,7 @@ $popover-bg: $af-background;
 // ============================================================
 
 $font-family-sans-serif:
-    "Inter",
+    "IBM Plex Sans",
     "Noto Sans",
     "Segoe UI",
     system-ui,
@@ -92,22 +136,24 @@ $font-family-monospace:
 $font-size-root: 16px;
 $font-size-base: 1rem;
 
-$line-height-base: 1.75;
+$line-height-base: 1.6;
 
-$headings-font-family:
-    "Noto Serif",
+$af-reading-font:
     "Source Serif 4",
     Georgia,
+    "Noto Serif",
     serif;
+
+$headings-font-family: $af-reading-font;
 
 $headings-font-weight: 600;
 $headings-line-height: 1.35;
-$headings-color: $af-primary-dark;
+$headings-color: $af-primary;
 
-$h1-font-size: 2rem;
-$h2-font-size: 1.65rem;
-$h3-font-size: 1.35rem;
-$h4-font-size: 1.15rem;
+$h1-font-size: 2.5rem;
+$h2-font-size: 2rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.25rem;
 $h5-font-size: 1rem;
 
 
@@ -115,9 +161,9 @@ $h5-font-size: 1rem;
 // 04. Navbar
 // ============================================================
 
-$navbar-bg: $af-primary;
-$navbar-fg: $af-background;
-$navbar-hl: #FFFFFF;
+$navbar-bg: $af-background;
+$navbar-fg: $af-text-secondary;
+$navbar-hl: $af-primary;
 
 
 // ============================================================
@@ -158,8 +204,8 @@ $code-color: $af-primary-dark;
 $code-block-bg: $af-code-background;
 $code-block-bg-padding: 1rem;
 
-$code-block-border-left: $af-primary-light;
-$code-block-border-left-size: 3px;
+$code-block-border-left: $af-border;
+$code-block-border-left-size: 1px;
 
 $btn-code-copy-color: $af-text-secondary;
 $btn-code-copy-color-active: $af-primary;
@@ -184,8 +230,7 @@ $table-cell-padding-x: 0.85rem;
 // 10. Callouts
 // ============================================================
 
-$callout-border-width: 4px;
-
+$callout-border-width: 3px;
 $callout-color-note: $af-info;
 $callout-color-tip: $af-success;
 $callout-color-important: $af-primary;
@@ -211,11 +256,15 @@ $callout-color-caution: $af-danger;
 
     --af-background: #{$af-background};
     --af-surface: #{$af-surface};
+    --af-surface-elevated: #{$af-surface-elevated};
+    --af-code-background: #{$af-code-background};
 
     --af-text: #{$af-text};
     --af-text-secondary: #{$af-text-secondary};
+    --af-text-muted: #{$af-text-muted};
 
     --af-border: #{$af-border};
+    --af-border-interactive: #{$af-border-interactive};
 
     --af-theory: #{$af-theory};
     --af-practice: #{$af-practice};
@@ -236,23 +285,81 @@ body {
     color: $af-text;
 
     font-size: 1rem;
-    line-height: 1.75;
+    line-height: 1.6;
 
     font-kerning: normal;
     font-optical-sizing: auto;
 }
 
 ::selection {
-    color: $af-primary-dark;
-    background-color: $af-primary-soft;
+    color: $af-text;
+    background-color: $af-selection;
 }
 
 main.content {
     min-width: 0;
+    font-family: $af-reading-font;
+    font-size: $af-reading-size;
+    line-height: $af-reading-leading;
+    text-align: left;
+}
+
+// Constrain prose, not code, tables or diagrams.
+main.content > p,
+main.content section > p,
+main.content > ul,
+main.content > ol,
+main.content section > ul,
+main.content section > ol {
+    max-inline-size: $af-reading-width;
+    overflow-wrap: anywhere;
+}
+
+main.content :where(table, button, input, select, textarea, .nav, .btn,
+    .callout-header, .quarto-title-meta, .quarto-title .subtitle,
+    .code-with-filename-file, figcaption, .table-caption, .page-navigation) {
+    font-family: $font-family-sans-serif;
+}
+
+:focus-visible {
+    outline: 2px solid $af-primary;
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    --bs-btn-color: #{$af-background};
+    --bs-btn-bg: #{$af-action-primary};
+    --bs-btn-border-color: #{$af-action-primary};
+    --bs-btn-hover-color: #{$af-background};
+    --bs-btn-hover-bg: #{$af-action-hover};
+    --bs-btn-hover-border-color: #{$af-action-hover};
+    --bs-btn-active-color: #{$af-background};
+    --bs-btn-active-bg: #{$af-action-active};
+    --bs-btn-active-border-color: #{$af-action-active};
+}
+
+.btn:not(.code-copy-button),
+.form-control,
+.form-select {
+    min-height: 40px;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #{$af-primary};
+    --bs-btn-border-color: #{$af-primary};
+    --bs-btn-hover-color: #{$af-background};
+    --bs-btn-hover-bg: #{$af-primary};
+    --bs-btn-hover-border-color: #{$af-primary};
+}
+
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 2px solid $af-primary;
+    outline-offset: 2px;
 }
 
 p {
-    margin-bottom: 1rem;
+    margin-bottom: 1em;
 }
 
 strong {
@@ -274,11 +381,16 @@ h3,
 h4,
 h5,
 h6 {
-    color: $af-primary-dark;
+    color: $af-primary;
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.015em;
 }
+
+h1 { line-height: 1.2; }
+h2 { line-height: 1.25; }
+h3 { line-height: 1.35; }
+h4 { line-height: 1.4; }
 
 main h2 {
     color: $af-primary;
@@ -310,9 +422,10 @@ main h4 {
 .quarto-title .title {
     color: $af-primary-dark;
 
-    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
     letter-spacing: -0.025em;
-    line-height: 1.25;
+    line-height: 1.15;
 }
 
 .quarto-title .subtitle {
@@ -363,11 +476,12 @@ main.content a.nav-link {
 // ============================================================
 
 .navbar {
-    background-color: $af-primary;
-    border-bottom: 3px solid $af-primary-dark;
+    background-color: $af-background;
+    border-bottom: 1px solid $af-border;
 }
 
 .navbar-title {
+    color: $af-primary;
     font-family: $headings-font-family;
     font-size: 1.25rem;
     font-weight: 700;
@@ -375,10 +489,19 @@ main.content a.nav-link {
 }
 
 .navbar .nav-link {
+    font-family: $font-family-sans-serif;
     font-size: 0.9rem;
     font-weight: 500;
 }
 
+
+.navbar .nav-link.active,
+.navbar .nav-link[aria-current="page"] {
+    color: $af-primary;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
 
 // ============================================================
 // 17. Sidebar Navigation
@@ -445,32 +568,35 @@ main table {
     width: 100%;
     margin: 1.5rem 0;
 
-    font-size: 0.925rem;
+    font-family: $font-family-sans-serif;
+    font-size: 0.875rem;
     line-height: 1.6;
+    font-variant-numeric: tabular-nums;
 
     border-collapse: collapse;
 }
 
 main table thead {
-    background-color: $af-surface;
+    background-color: $af-code-background;
 }
 
 main table thead th {
     color: $af-primary-dark;
-    background-color: $af-surface;
+    background-color: $af-code-background;
 
-    font-weight: 650;
+    font-weight: 600;
 
-    padding: 12px 14px;
+    padding: 12px 16px;
 
-    border-top: 2px solid $af-primary;
+    border-top: 1px solid $af-border-strong;
     border-bottom: 1px solid $af-border-strong;
 }
 
 main table tbody td {
-    padding: 11px 14px;
+    padding: 12px 16px;
 
     color: $af-text;
+    background-color: $af-background;
     vertical-align: top;
 
     border-bottom: 1px solid $af-border;
@@ -550,7 +676,40 @@ pre code {
 }
 
 div.sourceCode {
-    border-radius: 4px;
+    border-radius: $af-radius-md;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+// Pandoc / Skylighting token classes. Pygments supplies token markup;
+// the shared SCSS owns the actual documentation colors.
+div.sourceCode pre.sourceCode,
+div.sourceCode pre.sourceCode code.sourceCode {
+    background-color: $af-code-background;
+    color: $af-text;
+}
+
+div.sourceCode code.sourceCode span {
+    color: $af-text;
+}
+
+div.sourceCode code.sourceCode {
+    span.kw, span.cf, span.im { color: $af-primary; }
+    span.co, span.do, span.an, span.cv, span.in { color: $af-syntax-comment; }
+    span.st, span.ch, span.vs, span.ss, span.sc { color: $af-syntax-string; }
+    span.dv, span.bn, span.fl, span.cn { color: $af-syntax-number; }
+    span.fu, span.bu { color: $af-syntax-function; }
+    span.dt, span.at { color: $af-syntax-type; }
+    span.op, span.ot { color: $af-text-secondary; }
+    span.pp, span.ex { color: $af-primary; }
+    span.er, span.al { color: $af-danger; }
+    span.wa { color: $af-amber-dark; }
+
+    // Uniform selection foreground keeps even comments readable.
+    ::selection {
+        background-color: $af-selection;
+        color: $af-text;
+    }
 }
 
 .code-with-filename .code-with-filename-file {
@@ -558,6 +717,96 @@ div.sourceCode {
     color: $af-primary-dark;
 
     border-color: $af-border;
+}
+
+
+// ============================================================
+// 21A. Problem Samples — Input / Output
+// ============================================================
+
+// Recognize conventional sample headings, including repeated Pandoc IDs.
+// Only a heading followed directly by a plain code block is emphasized.
+main.content section:is(
+    [id="input"], [id="output"],
+    [id="sample-input"], [id="sample-output"],
+    [id^="input-"], [id^="output-"],
+    [id^="sample-input-"], [id^="sample-output-"],
+    .sample-input, .sample-output
+) > :is(h2, h3, h4, h5, h6):has(+ pre:not(.sourceCode)) {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $af-primary;
+    margin-top: 1.5rem;
+    margin-bottom: 0.625rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+// Explicit fenced-code classes also work without a matching heading.
+main.content section:is(
+    [id="input"], [id="output"],
+    [id="sample-input"], [id="sample-output"],
+    [id^="input-"], [id^="output-"],
+    [id^="sample-input-"], [id^="sample-output-"],
+    .sample-input, .sample-output
+) > :is(h2, h3, h4, h5, h6) + pre:not(.sourceCode),
+main.content pre:is(.sample-input, .sample-output) {
+    font-family: $font-family-monospace;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+    color: $af-text;
+    background-color: $af-code-background;
+    border: 1px solid $af-border;
+    border-inline-start: 3px solid $af-primary;
+    border-radius: $af-radius-sm;
+    padding: 0.75rem 1rem;
+    margin: 0 0 1.5rem;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+main.content section:is(
+    [id="input"], [id="output"],
+    [id="sample-input"], [id="sample-output"],
+    [id^="input-"], [id^="output-"],
+    [id^="sample-input-"], [id^="sample-output-"],
+    .sample-input, .sample-output
+) > :is(h2, h3, h4, h5, h6) + pre:not(.sourceCode) > code,
+main.content pre:is(.sample-input, .sample-output) > code {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    white-space: inherit;
+}
+
+@media (max-width: 768px) {
+    main.content section:is(
+        [id="input"], [id="output"],
+        [id="sample-input"], [id="sample-output"],
+        [id^="input-"], [id^="output-"],
+        [id^="sample-input-"], [id^="sample-output-"],
+        .sample-input, .sample-output
+    ) > :is(h2, h3, h4, h5, h6):has(+ pre:not(.sourceCode)) {
+        font-size: 1.5rem;
+    }
+
+    main.content section:is(
+        [id="input"], [id="output"],
+        [id="sample-input"], [id="sample-output"],
+        [id^="input-"], [id^="output-"],
+        [id^="sample-input-"], [id^="sample-output-"],
+        .sample-input, .sample-output
+    ) > :is(h2, h3, h4, h5, h6) + pre:not(.sourceCode),
+    main.content pre:is(.sample-input, .sample-output) {
+        font-size: 1.0625rem;
+        padding: 0.75rem;
+    }
 }
 
 
@@ -584,7 +833,7 @@ mjx-container[display="true"] {
 
 .callout {
     margin: 1.5rem 0;
-    border-radius: 4px;
+    border-radius: $af-radius-md;
 }
 
 .callout-title-container {
@@ -592,7 +841,9 @@ mjx-container[display="true"] {
 }
 
 .callout-body {
-    line-height: 1.7;
+    font-family: $af-reading-font;
+    color: $af-text;
+    line-height: 1.75;
 }
 
 
@@ -733,21 +984,21 @@ hr {
 
 @media (max-width: 768px) {
 
-    body {
-        font-size: 0.95rem;
-        line-height: 1.7;
+    main.content {
+        font-size: 1.0625rem;
+        line-height: 1.75;
     }
 
     h1 {
-        font-size: 1.75rem;
+        font-size: 2rem;
     }
 
     h2 {
-        font-size: 1.45rem;
+        font-size: 1.625rem;
     }
 
     h3 {
-        font-size: 1.2rem;
+        font-size: 1.375rem;
     }
 
     main table {
@@ -760,7 +1011,12 @@ hr {
     }
 
     pre {
-        font-size: 0.8rem;
+        font-size: 0.875rem;
+    }
+
+    main .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
     }
 
     .quarto-title .subtitle {
@@ -811,6 +1067,8 @@ hr {
     main.content {
         width: 100%;
         max-width: none;
+        font-size: 11pt;
+        line-height: 1.6;
     }
 
     h1,

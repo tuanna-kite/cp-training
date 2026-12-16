@@ -28,8 +28,7 @@ website:
   search: true
 
   navbar:
-    background: "#793B32"
-    foreground: "#FAF6EA"
+    # Colors are inherited from academic.scss.
 
     left:
       - href: index.qmd
@@ -48,8 +47,7 @@ website:
 
   page-footer:
     center: "AlgoForce — Algorithms & Computer Science Education"
-    background: "#F1E9D9"
-    foreground: "#6E6256"
+    # Colors are inherited from academic.scss.
 
 # ============================================================
 # Document Metadata
@@ -65,7 +63,7 @@ lang: vi
 format:
   html:
 
-    # Academic theme
+    # AlgoForce Warm Paper — shared documentation theme
     theme:
       - cosmo
       - assets/css/academic.scss
@@ -77,8 +75,7 @@ format:
     toc-title: "Contents"
 
     # Section numbering
-    number-sections: true
-    number-depth: 3
+    number-sections: false
 
     # Layout
     page-layout: article
@@ -86,17 +83,17 @@ format:
 
     grid:
       sidebar-width: 250px
-      body-width: 900px
+      body-width: 800px
       margin-width: 220px
       gutter-width: 1.5rem
 
     # Source code
     code-copy: true
-    code-line-numbers: true
+    code-line-numbers: false
     code-overflow: scroll
     code-fold: false
 
-    syntax-highlighting: github
+    syntax-highlighting: pygments  # Token colors are overridden by academic.scss.
 
     # Mathematics
     html-math-method: mathjax
