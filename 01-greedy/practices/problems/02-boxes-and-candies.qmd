@@ -4,8 +4,6 @@ title: "Problem 02. Boxes and Candies"
 subtitle: "Những hộp kẹo"
 ---
 
-## Problem Information
-
 | Attribute | Specification |
 |---|---|
 | Problem ID | AtCoder ABC048C |
