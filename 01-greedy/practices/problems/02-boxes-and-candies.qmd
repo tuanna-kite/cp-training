@@ -1,0 +1,91 @@
+
+---
+title: "Problem 02. Boxes and Candies"
+subtitle: "Những hộp kẹo"
+---
+
+## Problem Information
+
+| Attribute | Specification |
+|---|---|
+| Problem ID | AtCoder ABC048C |
+| Time Limit | 2 giây |
+| Memory Limit | 256 MiB |
+| Estimated Solving Time | 30 phút |
+| Original Problem | [AtCoder ABC048C — Boxes and Candies](https://atcoder.jp/contests/abc048/tasks/arc064_a?lang=en) |
+
+## Problem Statement
+
+Có $N$ hộp kẹo được đặt thành một hàng ngang. Ban đầu, hộp thứ $i$ tính từ bên trái chứa $a_i$ viên kẹo.
+
+Snuke có thể thực hiện thao tác sau bao nhiêu lần tùy ý: chọn một hộp còn ít nhất một viên kẹo và ăn đúng một viên kẹo trong hộp đó.
+
+Mục tiêu của Snuke là làm cho tổng số kẹo trong mọi cặp hộp liền kề không vượt quá $x$.
+
+Nói cách khác, sau khi thực hiện các thao tác, điều kiện sau phải được thỏa mãn:
+
+$$
+a_i+a_{i+1}\le x
+$$
+
+với mọi $1\le i<N$, trong đó $a_i$ lúc này là số kẹo còn lại.
+
+**Yêu cầu:** Tìm số thao tác ít nhất cần thực hiện.
+
+## Input
+
+```text
+N x
+a1 a2 ... aN
+```
+
+## Constraints
+
+$$
+2\le N\le 10^5
+$$
+
+$$
+0\le a_i\le 10^9
+$$
+
+$$
+0\le x\le 10^9
+$$
+
+## Output
+
+In số viên kẹo ít nhất cần ăn.
+
+## Example
+
+### Input
+
+```text
+3 3
+2 2 2
+```
+
+### Output
+
+```text
+1
+```
+
+### Explanation
+
+Trạng thái ban đầu là $(2,2,2)$. Ăn một viên kẹo trong hộp thứ hai, ta thu được $(2,1,2)$.
+
+$$
+2+1=3\le x
+$$
+
+$$
+1+2=3\le x
+$$
+
+## Reference
+
+[Boxes and Candies — AtCoder ABC048C](https://atcoder.jp/contests/abc048/tasks/arc064_a?lang=en).
+
+Nội dung được diễn đạt lại bằng tiếng Việt; xem đề gốc để tham khảo đầy đủ các ví dụ chính thức.
